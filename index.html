@@ -12,22 +12,31 @@
 </head>
 <body>
   <div class="announcement">FUEL YOUR DAY RIGHT <span>•</span> FRESHLY PREPARED <span>•</span> GOOD FOOD, GOOD VIBES</div>
-  <div class="quick-order-modes" role="group" aria-label="Choose order type">
-    <span class="quick-order-label">ORDER TYPE:</span>
-    <button type="button" class="quick-mode active" data-quick-mode="Dine-in" aria-pressed="true">🍽️ Dine In</button>
-    <button type="button" class="quick-mode" data-quick-mode="Takeaway" aria-pressed="false">🥡 Takeaway</button>
-    <button type="button" class="quick-mode" data-quick-mode="Home Delivery" aria-pressed="false">🛵 Home Delivery</button>
-  </div>
   <header class="site-header">
     <a class="brand" href="#home" aria-label="Where Is My Protein home">
       <img src="assets/logo.png" alt="Where Is My Protein café logo">
       <span><b>WHERE IS MY</b><strong>PROTEIN?</strong></span>
     </a>
-    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+    <div class="header-order">
+      <label for="headerOrderType">ORDER TYPE</label>
+      <select id="headerOrderType" aria-label="Order type">
+        <option value="Dine-in">🍽️ Dine-in</option>
+        <option value="Takeaway">🛍️ Takeaway</option>
+        <option value="Home Delivery">🛵 Home Delivery</option>
+      </select>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
     <nav id="mainNav">
-      <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#about">Our Story</a><a href="#nutrition">Nutrition</a><a href="#reviews">Reviews</a><a href="#location">Location</a>
+      <a href="#home">Home</a><a href="#menu">Our Menu</a><a href="#nutritionHub">Nutrition Hub</a><a href="#about">Our Story</a><a href="#nutrition">Nutrition</a><a href="#reviews">Reviews</a><a href="#location">Location</a>
     </nav>
-    <button class="cart-button" id="cartOpen">Your tray <span id="cartCount">0</span></button>
+    <button type="button" class="cart-button header-action" id="accountButton" aria-label="Login or view account">
+      <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"></circle><path d="M4 21v-2a8 8 0 0 1 16 0v2"></path></svg>
+      <span class="account-label">Login / Sign up</span>
+    </button>
+    <button type="button" class="cart-button header-action" id="cartOpen" aria-label="Open your tray">
+      <svg class="action-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7h14l-1.2 13H6.2L5 7Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+      <span class="tray-label">Your Tray</span><span id="cartCount" class="cart-badge">0</span>
+    </button>
   </header>
 
   <main>
@@ -75,6 +84,84 @@
       </div>
     </section>
 
+    <section class="hub section-pad" id="nutritionHub" aria-labelledby="hubTitle">
+      <div class="eyebrow"><i></i> WIMP NUTRITION HUB</div>
+      <h2 id="hubTitle">PLAN YOUR <em>PLATE.</em></h2>
+      <p class="hub-intro">Plan balanced days with Indian and international food ideas, or explore an optional adult maintenance-energy estimate. The nutrition totals for your café order now appear automatically in <strong>Your tray</strong>.</p>
+      <div class="hub-tabs" role="tablist" aria-label="Nutrition tools">
+        <button type="button" class="hub-tab active" data-hub-tab="day" role="tab" aria-selected="true" aria-controls="hubDayPanel" id="hubDayTab">Full-day planner</button>
+        <button type="button" class="hub-tab" data-hub-tab="maintenance" role="tab" aria-selected="false" aria-controls="hubMaintenancePanel" id="hubMaintenanceTab">Maintenance estimator</button>
+      </div>
+      <div class="hub-panel" id="hubDayPanel" data-hub-panel="day" role="tabpanel" aria-labelledby="hubDayTab">
+        <div class="hub-controls hub-plan-controls">
+          <label>Monthly food budget (₹)<input id="hubMonthlyBudget" type="number" min="3000" max="30000" step="500" value="7500" inputmode="numeric"></label>
+          <label>Days to plan for<select id="hubMonthDays"><option value="28">28 days</option><option value="29">29 days</option><option value="30" selected>30 days</option><option value="31">31 days</option></select></label>
+          <label>Food preference<select id="hubDayDiet"><option value="veg">Vegetarian</option><option value="nonveg">Include non-vegetarian</option></select></label>
+          <label>Ingredients to avoid (example filter)<select id="hubDayAvoid"><option value="none">None selected</option><option value="dairy">Dairy</option><option value="egg">Egg</option><option value="peanut">Peanuts</option></select></label>
+        </div>
+        <div class="hub-budget-note" id="hubBudgetNote" aria-live="polite"><span>Average daily allowance</span><strong id="hubDailyBudgetText">₹250/day</strong><small id="hubBudgetFormula">₹7,500 ÷ 30 days</small></div>
+        <div class="hub-plan-bar"><button type="button" class="hub-action" id="hubPlanDay">Suggest a day of meals</button><p>Sample home-prepared meals; not café menu prices or medical diet prescriptions.</p></div>
+        <div id="hubDayResults" class="hub-results" aria-live="polite"></div>
+      </div>
+      <div class="hub-panel" id="hubMaintenancePanel" data-hub-panel="maintenance" role="tabpanel" aria-labelledby="hubMaintenanceTab" hidden>
+        <div class="hub-maintenance-heading">
+          <div>
+            <h3>Understand your daily energy needs</h3>
+            <p>This optional calculator provides a broad estimate of an <strong>adult's</strong> daily energy use for maintaining their current weight. It is educational, not a prescription or a food limit.</p>
+          </div>
+          <span class="hub-maintenance-tag">Adults 18+ only</span>
+        </div>
+        <div class="hub-maintenance-intro">
+          <label for="hubMaintenanceEligibility">Who is this estimate for?</label>
+          <select id="hubMaintenanceEligibility">
+            <option value="" selected>Select an age group</option>
+            <option value="adult">An adult (18 or older)</option>
+            <option value="minor">Someone under 18</option>
+          </select>
+        </div>
+        <div id="hubMaintenanceEligibilityMessage" class="hub-maintenance-message" aria-live="polite">Choose an age group to begin. The full-day planner works without age, height or weight.</div>
+        <form id="hubMaintenanceForm" class="hub-maintenance-form" hidden novalidate>
+          <div class="hub-controls hub-maintenance-controls">
+            <label for="hubMaintenanceAge">Age (years)
+              <input id="hubMaintenanceAge" name="age" type="number" min="18" max="100" step="1" inputmode="numeric" placeholder="18 or older" required autocomplete="off">
+            </label>
+            <label for="hubMaintenanceHeight">Height (cm)
+              <input id="hubMaintenanceHeight" name="height" type="number" min="100" max="250" step="0.1" inputmode="decimal" placeholder="e.g. 170" required autocomplete="off">
+            </label>
+            <label for="hubMaintenanceWeight">Weight (kg)
+              <input id="hubMaintenanceWeight" name="weight" type="number" min="25" max="350" step="0.1" inputmode="decimal" placeholder="e.g. 65" required autocomplete="off">
+            </label>
+            <label for="hubMaintenanceEquation">Equation reference category
+              <select id="hubMaintenanceEquation" name="equation" required>
+                <option value="" selected>Select a reference category</option>
+                <option value="female">Female reference equation</option>
+                <option value="male">Male reference equation</option>
+              </select>
+            </label>
+            <label for="hubMaintenanceActivity">Usual activity level
+              <select id="hubMaintenanceActivity" name="activity" required>
+                <option value="" selected>Select your usual activity</option>
+                <option value="1.2">Mostly sitting or desk-based routine</option>
+                <option value="1.375">Lightly active (some walking or exercise)</option>
+                <option value="1.55">Moderately active (regular activity)</option>
+                <option value="1.725">Very active (physically demanding days)</option>
+                <option value="1.9">Extremely active (sustained high activity)</option>
+              </select>
+            </label>
+          </div>
+          <p class="hub-maintenance-help">The reference categories reflect the original Mifflin–St Jeor research equations, not a judgement about gender identity. Estimates may not fit every individual.</p>
+          <div class="hub-maintenance-actions">
+            <button type="submit" class="hub-action">Estimate maintenance energy</button>
+            <button type="button" class="hub-clear" id="hubMaintenanceClear">Clear information</button>
+          </div>
+        </form>
+        <div id="hubMaintenanceResult" class="hub-maintenance-result" role="status" aria-live="polite" hidden></div>
+        <p class="hub-maintenance-footnote">Uses an adult resting-energy equation with an approximate activity multiplier. Individual needs vary; it is not suitable for people under 18 or for use during pregnancy or breastfeeding. If you need personal nutritional guidance, speak with a qualified healthcare professional. Measurements are processed only on this page and are not sent to Firebase or saved.</p>
+        <p class="hub-maintenance-sources">Reference: <a href="https://pubmed.ncbi.nlm.nih.gov/2305711/" target="_blank" rel="noopener noreferrer">Mifflin–St Jeor research</a> · <a href="https://www.niddk.nih.gov/health-information/weight-management/body-weight-planner" target="_blank" rel="noopener noreferrer">NIDDK adult-use guidance</a></p>
+      </div>
+      <p class="hub-disclaimer">Educational meal ideas only. Food costs and nutrient values are illustrative estimates for specified portions, not verified food analyses or current market prices. Ingredient exclusions are simplified and cannot guarantee allergen safety or prevent cross-contact. Please confirm allergies with the café. The full-day planner does not require age, height or weight, and the adult estimator is optional.</p>
+    </section>
+
     <section class="story section-pad" id="about">
       <div class="story-copy"><div class="eyebrow"><i></i> A LITTLE ABOUT US</div><h2>YOUR GO-TO<br><em>FEEL-GOOD</em><br>FOOD SPOT.</h2><p>Whether you’re heading to the gym, coming back from a workout or simply craving a nourishing breakfast, there’s a seat and a plate waiting for you.</p><p>We believe healthy food should be colourful, satisfying and full of flavour — never boring.</p><a class="text-link" href="#menu">Meet the menu ↗</a></div>
       <div class="story-collage"><img class="story-main" src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=900&q=85" alt="Healthy meal ingredients"><img class="story-small" src="https://images.unsplash.com/photo-1505576399270-565b52d4ac71?auto=format&fit=crop&w=600&q=85" alt="Fresh healthy food"><div class="story-tag">EAT WELL.<br><b>LIVE WELL.</b></div></div>
@@ -108,16 +195,21 @@
       <div class="eyebrow"><i></i> MEMBER ACCESS</div><h3>Welcome to <em>your fuel stop.</em></h3>
       <div class="login-tabs"><button class="login-tab active" data-auth="login">Login</button><button class="login-tab" data-auth="signup">Sign up</button></div>
       <form id="authForm"><div id="authNameWrap" hidden><label for="authName">Your name</label><input id="authName" placeholder="Enter your name"></div>
-        <label for="authContact">Email or mobile number</label><input id="authContact" required placeholder="Enter email or mobile number">
-        <label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="4" placeholder="Enter password">
+        <label for="authContact">Email address</label><input id="authContact" type="email" autocomplete="email" required placeholder="Enter email address">
+        <label for="authPassword">Password</label><input id="authPassword" type="password" required minlength="6" autocomplete="current-password" placeholder="Enter password">
         <button class="btn btn-orange full" type="submit" id="authSubmit">Login & continue →</button>
-      </form><p class="demo-note">Demo sign-in only. This sample website does not create secure accounts or store passwords on a server.</p>
+      </form><p class="demo-note" id="authMessage" role="status" aria-live="polite">Create an account or sign in with your email address.</p><button type="button" id="resetPassword" class="auth-link">Forgot password?</button><button type="button" id="logoutButton" class="auth-link" hidden>Log out</button>
     </div>
   </div>
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="cart-drawer" id="cartDrawer" aria-label="Your order">
     <div class="drawer-head"><div><div class="eyebrow"><i></i> YOUR SELECTION</div><h3>Your tray <span id="drawerCount">(0)</span></h3></div><button class="close-button" id="cartClose" aria-label="Close cart">×</button></div>
     <div class="cart-items" id="cartItems"><div class="empty-cart">Your tray is looking empty.<br><a href="#menu" id="browseMenu">Find your fuel →</a></div></div>
+    <section class="cart-nutrition" id="cartNutrition" aria-label="Combined nutrition for your tray" aria-live="polite" hidden>
+      <div class="cart-nutrition-head"><span class="cart-nutrition-icon" aria-hidden="true">✦</span><div><strong>Nutrition in your tray</strong><small>Combined estimate for all selected servings</small></div></div>
+      <div class="cart-nutrition-grid" id="cartNutritionTotals"></div>
+      <p>Approximate values based on listed serving sizes and recipes; actual nutrition may vary.</p>
+    </section>
     <div class="cart-bottom"><div class="subtotal"><span>Subtotal</span><b id="subtotal">₹0</b></div><p class="cart-hint">Add all your favourites here first. Open Your Tray whenever you are ready to review and order.</p><button class="btn btn-orange full" id="checkoutButton">Continue to checkout <span>→</span></button></div>
   </aside>
 
@@ -166,5 +258,8 @@
     </div>
   </div>
   <script src="script.js"></script>
+  <script src="nutrition-hub.js"></script>
+  <script src="maintenance-calculator.js"></script>
+  <script type="module" src="firebase-auth.js"></script>
 </body>
 </html>

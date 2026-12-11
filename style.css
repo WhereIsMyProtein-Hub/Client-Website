@@ -16,3 +16,175 @@
 .footer-quote .quote-mark{font-family:Georgia,serif;color:var(--orange);font-size:38px;line-height:1}
 .brand img{width:48px;height:48px;object-fit:contain;flex-shrink:0}
 @media(max-width:650px){.footer-quote{gap:6px;padding:16px 8px}.footer-quote .quote-mark{font-size:28px}}
+
+/* Firebase account controls */
+#accountButton{margin-right:8px;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap} .auth-link{display:inline-block;margin:12px 12px 0 0;padding:6px 0;background:transparent;border:0;color:#146048;text-decoration:underline;cursor:pointer;font:inherit} #authMessage{line-height:1.5} #authMessage.error{color:#b42318} @media(max-width:600px){#accountButton{font-size:11px;padding:8px;max-width:115px}}
+
+/* WIMP Nutrition Hub — self-contained styles */
+.hub{background:#f5f0e6;color:var(--green)}.hub h2{font:900 clamp(32px,4vw,54px) Outfit,sans-serif;margin:12px 0}.hub h2 em{font-style:normal;color:var(--orange)}.hub-intro{max-width:760px;line-height:1.65;color:var(--muted);margin-bottom:22px}.hub-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}.hub-tab{cursor:pointer;border:1px solid #bfcdbd;border-radius:30px;background:#fffdf8;color:var(--green);padding:12px 17px;font-weight:800}.hub-tab.active,.hub-tab:hover{background:var(--green);color:white}.hub-panel{background:#fffdf8;border:1px solid var(--line);border-radius:13px;padding:22px;box-shadow:0 8px 24px #153a2610}.hub-panel[hidden]{display:none}.hub-panel>p{line-height:1.6;margin-bottom:16px}.hub-menu-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:10px;max-height:370px;overflow:auto}.hub-menu-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--line);border-radius:9px}.hub-menu-item strong{display:block;font-size:13px}.hub-menu-item small{display:block;color:var(--muted);margin-top:5px}.hub-menu-item input{width:64px;padding:9px;border:1px solid var(--line);border-radius:5px}.hub-totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;margin-top:16px}.hub-stat{background:#edf4eb;padding:13px 8px;border-radius:8px;text-align:center}.hub-stat strong{display:block;font:800 19px Outfit,sans-serif}.hub-stat span{display:block;color:var(--muted);font-size:11px;margin-top:3px}.hub-controls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.hub-controls label{font-size:12px;font-weight:800;display:grid;gap:8px}.hub-controls select,.hub-controls input{width:100%;border:1px solid #cbd2c5;background:white;border-radius:7px;padding:12px;font:inherit;color:#1a382b}.hub-action,.hub-add{border:0;background:var(--green);color:white;border-radius:7px;padding:12px 18px;font-weight:800;cursor:pointer;margin-top:16px}.hub-add{background:var(--orange);margin-top:8px}.hub-action:hover,.hub-add:hover{filter:brightness(1.1)}.hub-results{margin-top:18px;display:grid;gap:12px}.hub-result{border:1px solid var(--line);border-radius:9px;padding:16px;background:#f8faf5}.hub-result h3{font:800 18px Outfit,sans-serif;margin:0 0 7px}.hub-result p{font-size:13px;line-height:1.55;margin:5px 0}.hub-result small{color:var(--muted)}.hub-disclaimer{font-size:12px;line-height:1.7;max-width:950px;margin-top:16px;color:var(--muted)}@media(max-width:680px){.hub-panel{padding:14px}.hub-controls{grid-template-columns:1fr}.hub-totals{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-tab{flex:1;padding:10px;font-size:12px}.hub-menu-list{grid-template-columns:1fr}}
+
+
+/* WIMP Nutrition Hub: optional adult maintenance estimator */
+.hub-maintenance-heading{display:flex;gap:14px;align-items:flex-start;justify-content:space-between;margin-bottom:18px}
+.hub-maintenance-heading h3{font:800 clamp(20px,2.4vw,27px) Outfit,sans-serif;margin:0 0 9px;color:var(--green)}
+.hub-maintenance-heading p{line-height:1.65;max-width:730px;margin:0;color:var(--muted);font-size:13px}
+.hub-maintenance-tag{flex-shrink:0;border-radius:20px;background:#e5f3e7;color:#1a5836;padding:9px 12px;font-size:11px;font-weight:800}
+.hub-maintenance-intro{max-width:360px;display:grid;gap:8px;margin-top:4px}
+.hub-maintenance-intro label{font-size:12px;font-weight:800}
+.hub-maintenance-intro select{width:100%;border:1px solid #cbd2c5;background:white;border-radius:7px;padding:12px;font:inherit;color:#1a382b}
+.hub-maintenance-message{margin:12px 0;padding:13px 15px;background:#eef5e9;border-left:3px solid var(--green);border-radius:6px;font-size:13px;line-height:1.6}
+.hub-maintenance-form{margin-top:18px}
+.hub-maintenance-form[hidden],.hub-maintenance-result[hidden]{display:none}
+.hub-maintenance-controls{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.hub-maintenance-help,.hub-maintenance-footnote,.hub-maintenance-sources{font-size:12px;color:var(--muted);line-height:1.7;margin-top:16px}
+.hub-maintenance-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hub-clear{border:1px solid #c1ccbd;border-radius:7px;padding:12px 18px;background:#fff;color:var(--green);font-weight:800;cursor:pointer;margin-top:16px}
+.hub-maintenance-result{background:#edf4eb;border:1px solid #b8d1b9;border-radius:12px;margin-top:18px;padding:19px}
+.hub-maintenance-result h4{margin:0 0 8px;font:800 17px Outfit,sans-serif}
+.hub-maintenance-result .hub-maintenance-number{font:900 clamp(25px,4vw,34px) Outfit,sans-serif;color:var(--green);line-height:1.25}
+.hub-maintenance-result p{font-size:13px;line-height:1.65;margin:10px 0 0}
+.hub-maintenance-sources a{color:#1b654d;text-decoration:underline}
+@media(max-width:680px){.hub-maintenance-heading{flex-direction:column}.hub-maintenance-tag{align-self:flex-start}}
+
+/* Nutrition totals move into the existing tray. */
+.cart-nutrition{flex-shrink:0;border:1px solid #cbdcca;border-radius:13px;background:#f1f7ef;padding:13px 14px;margin:10px 0 12px}
+.cart-nutrition[hidden]{display:none}
+.cart-nutrition-head{display:flex;gap:10px;align-items:center;margin-bottom:11px;color:var(--green)}
+.cart-nutrition-icon{display:grid;place-items:center;width:31px;height:31px;border-radius:8px;background:#d7e9d5;font-size:18px}
+.cart-nutrition-head strong{display:block;font:800 15px Outfit,sans-serif}
+.cart-nutrition-head small{display:block;color:var(--muted);font-size:10px;margin-top:3px}
+.cart-nutrition-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.cart-nutrition-stat{border:1px solid #dde8d8;background:white;border-radius:8px;padding:10px 4px;text-align:center;min-width:0}
+.cart-nutrition-stat strong{font:800 clamp(14px,3.1vw,21px) Outfit,sans-serif;color:var(--green);display:block;white-space:nowrap}
+.cart-nutrition-stat strong span{font:700 10px 'DM Sans',sans-serif;padding-left:2px}
+.cart-nutrition-stat small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+.cart-nutrition>p{margin:10px 0 0;color:var(--muted);font-size:10px;line-height:1.45}
+/* Maintenance result v3: clear summary + meaningful numeric breakdown. */
+.hub-maintenance-result{background:#fcfdf9;border:1px solid #b8d1b9;padding:clamp(14px,2.5vw,25px);border-radius:14px}
+.maintenance-results-header{margin-bottom:19px}
+.hub-maintenance-result .maintenance-results-header h4{font:900 clamp(19px,2.5vw,26px) Outfit,sans-serif;color:var(--green);margin:0 0 4px}
+.hub-maintenance-result .maintenance-results-header p{font-size:13px;color:var(--muted);margin:0}
+.maintenance-result-rows{display:grid;gap:9px}
+.maintenance-result-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);overflow:hidden;border:1px solid #cadbc8;border-radius:9px;background:#fff}
+.maintenance-result-label,.maintenance-result-value{display:flex;flex-direction:column;justify-content:center;gap:4px;padding:14px 18px;min-width:0}
+.maintenance-result-label{background:#edf1eb;color:var(--green)}
+.maintenance-result-value{background:#f6faf2;color:var(--green);border-left:1px solid #cadbc8}
+.maintenance-result-label strong{font:800 clamp(14px,1.7vw,17px) Outfit,sans-serif}
+.maintenance-result-label span,.maintenance-result-context{font-size:12px;color:#617466;line-height:1.45}
+.maintenance-number-line{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+.maintenance-result-value .maintenance-number-line strong{font:900 clamp(21px,3vw,30px) Outfit,sans-serif;color:#123b2d;line-height:1.1;white-space:nowrap}
+.maintenance-result-value .maintenance-number-line .maintenance-result-unit{font:700 clamp(12px,1.5vw,16px) 'DM Sans',sans-serif;color:#2d614b}
+.maintenance-result-row.is-highlighted{border-color:#94b88b;box-shadow:0 3px 11px #153a2610}
+.maintenance-result-row.is-highlighted .maintenance-result-label{background:#e2eee0}
+.maintenance-result-row.is-highlighted .maintenance-result-value{background:#e0f1da}
+.maintenance-result-row.is-highlighted .maintenance-number-line strong{font-size:clamp(26px,3.7vw,38px)}
+.maintenance-breakdown-title{font:800 13px Outfit,sans-serif;color:#506a58;margin:8px 0 1px;letter-spacing:.01em}
+.hub-maintenance-result .maintenance-result-note{margin:15px 0 0;font-size:12px;line-height:1.65;color:var(--muted)}
+@media(max-width:520px){
+  .maintenance-result-label,.maintenance-result-value{padding:11px 12px}
+  .maintenance-result-value .maintenance-number-line strong{font-size:clamp(19px,5.8vw,24px)}
+  .maintenance-result-row.is-highlighted .maintenance-number-line strong{font-size:clamp(22px,6.4vw,29px)}
+  .maintenance-result-label span,.maintenance-result-context{font-size:11px}
+  .cart-nutrition-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:360px){.maintenance-result-row{grid-template-columns:1fr}.maintenance-result-value{border-left:0;border-top:1px solid #cadbc8}}
+
+/* WIMP V4 — premium navigation and order selector (replaces top order strip) */
+.site-header{height:auto;min-height:82px;display:flex;align-items:center;justify-content:space-between;gap:clamp(8px,1vw,17px);padding:10px 4.2%;}
+.site-header .brand{flex:0 0 auto;min-width:0}
+.header-order{display:flex;flex-direction:column;gap:4px;flex:0 1 168px;min-width:136px;border:1px solid #d6e1d3;background:#fff;border-radius:14px;padding:7px 12px;box-shadow:0 3px 9px #173d300d}
+.header-order label{font-size:9px;line-height:1;color:#7b887c;font-weight:800;letter-spacing:1px}
+.header-order select{width:100%;min-width:0;font-size:12px;color:var(--green);background:transparent;font-weight:800;border:0;cursor:pointer;outline-offset:3px}
+.site-header nav{gap:clamp(9px,1vw,20px);font-size:clamp(10px,.78vw,12px);justify-content:flex-end;flex:1 1 auto;white-space:nowrap}
+.site-header .header-action{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;flex:0 0 auto;border-radius:999px;padding:11px 13px;line-height:1.15;min-height:43px;transition:transform .15s ease,background .15s ease}
+.site-header .header-action:hover{transform:translateY(-1px);background:#265846}
+.site-header .header-action:focus-visible,.header-order select:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.site-header .action-icon{width:19px;height:19px;flex:0 0 auto}
+#accountButton{max-width:192px;margin-right:0}
+#accountButton .account-label,#cartOpen .tray-label{background:none!important;color:#fff;padding:0;margin:0;overflow:hidden;text-overflow:ellipsis;font-size:12px;font-weight:800;white-space:nowrap}
+#accountButton .account-label{max-width:133px}
+#cartOpen .cart-badge{background:var(--orange);color:#fff;border-radius:50%;height:25px;min-width:25px;display:inline-flex;align-items:center;justify-content:center;padding:0 5px;margin-left:0;font:800 12px 'DM Sans',sans-serif}
+@media(max-width:1350px){
+  .site-header nav{display:none;position:absolute;top:100%;left:0;right:0;background:var(--paper);padding:18px 4%;flex-direction:column;gap:14px;box-shadow:var(--shadow);white-space:normal;z-index:25}
+  .site-header nav.show{display:flex}
+  .site-header .menu-toggle{display:block;border:0;background:transparent;font-size:22px;color:var(--green);cursor:pointer;padding:8px;order:0}
+}
+@media(max-width:760px){
+  .site-header{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-rows:auto auto;min-height:75px;gap:7px 9px;padding:9px 4%;}
+  .site-header .brand{grid-column:1;grid-row:1}
+  .site-header .brand img{width:39px;height:39px}
+  .site-header .brand span{font-size:9px}
+  .site-header .brand strong{font-size:16px}
+  .site-header #accountButton{grid-column:2;grid-row:1;max-width:148px}
+  .site-header #cartOpen{grid-column:3;grid-row:1}
+  .site-header .header-order{grid-row:2;grid-column:1 / 3;width:190px;max-width:100%;min-width:0;}
+  .site-header #menuToggle{grid-row:2;grid-column:3;justify-self:end}
+  .site-header nav{top:100%}
+  .site-header .header-action{min-height:39px;padding:9px 10px;gap:6px}
+  .site-header .action-icon{width:18px;height:18px}
+  #accountButton .account-label,#cartOpen .tray-label{font-size:10px}
+  #cartOpen .cart-badge{height:22px;min-width:22px;font-size:11px}
+}
+@media(max-width:480px){
+  .site-header .brand img{width:36px;height:36px}
+  .site-header .brand strong{font-size:14px}
+  .site-header .brand span{font-size:8px}
+  #accountButton .account-label{display:none}
+  #accountButton{min-width:40px;max-width:44px!important}
+  #cartOpen .tray-label{display:none}
+  .site-header .header-order{width:175px}
+}
+
+/* WIMP V4 — monthly budget and practical full-day meal presentation */
+.hub-plan-controls{grid-template-columns:repeat(4,minmax(0,1fr))}
+.hub-budget-note{border:1px solid #c7ddc5;background:#eef7e9;border-radius:13px;padding:13px 17px;margin-top:16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.hub-budget-note span{font-size:12px;color:#52705b;font-weight:700}
+.hub-budget-note strong{color:var(--green);font:900 22px Outfit,sans-serif;margin-left:auto}
+.hub-budget-note small{font-size:11px;color:#647b67;width:100%;text-align:right;margin-top:-6px}
+.hub-plan-bar{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin:13px 0 2px}
+.hub-plan-bar .hub-action{margin:0}
+.hub-plan-bar p{font-size:11px;color:var(--muted);margin:0;flex:1 1 180px;line-height:1.5}
+.hub-plan-message{padding:18px;background:#fff7ee;border:1px solid #ead5bd;border-radius:10px}
+.hub-plan-message strong{font:800 16px Outfit,sans-serif;color:var(--green)}
+.hub-plan-message p{font-size:13px;color:#756e63;line-height:1.6;margin:8px 0 0}
+.hub-day-heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin:3px 0 7px}
+.hub-day-heading h3{font:900 22px Outfit,sans-serif;color:var(--green);margin:0 0 4px}
+.hub-day-heading p{font-size:12px;color:var(--muted);margin:0;line-height:1.5}
+.hub-day-total-cost{min-width:150px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;background:#e9f4e5;border-radius:10px;padding:12px 14px}
+.hub-day-total-cost small{font-size:11px;color:#56705d}
+.hub-day-total-cost strong{font:900 24px Outfit,sans-serif;color:var(--green)}
+.hub-day-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.hub-day-card{border:1px solid #d8e4d5;background:#fff;border-radius:13px;padding:17px;min-width:0}
+.hub-day-card-head{display:flex;align-items:start;justify-content:space-between;gap:12px}
+.hub-meal-category{font-size:11px;color:#407653;font-weight:800}
+.hub-day-card h4{font:900 17px Outfit,sans-serif;color:var(--green);margin:6px 0 0;line-height:1.3}
+.hub-meal-cost{font:900 15px Outfit,sans-serif;color:var(--green)}
+.hub-meal-portions{font-size:12px;line-height:1.6;color:#65746a;margin:12px 0 10px}
+.hub-meal-macros{display:flex;flex-wrap:wrap;gap:6px}
+.hub-meal-macros span{font-size:10px;color:#315945;background:#f0f4ef;border:1px solid #e1ece0;border-radius:999px;padding:5px 8px;line-height:1.25}
+.hub-meal-macros span.protein{background:#e0f2de;color:#175638;font-weight:800}
+.hub-day-summary{background:#eaf3e7;border:1px solid #c8dac5;border-radius:13px;padding:18px}
+.hub-day-summary h3{font:900 21px Outfit,sans-serif;color:var(--green);margin:0 0 15px}
+.hub-day-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.hub-day-stat{background:#fff;border:1px solid #dde7da;border-radius:9px;padding:12px 10px;min-width:0}
+.hub-day-stat small{display:block;font-size:11px;color:#64766b;margin-bottom:5px}
+.hub-day-stat strong{display:block;font:900 clamp(15px,1.6vw,21px) Outfit,sans-serif;color:var(--green);white-space:nowrap}
+.hub-day-costs{padding:14px 0;margin-top:13px;border-top:1px solid #cee0ca;display:grid;gap:8px}
+.hub-day-cost-line{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:12px;color:#506756}
+.hub-day-cost-line strong{font-weight:900;color:var(--green);white-space:nowrap}
+.hub-day-cost-line.remaining{padding-top:9px;border-top:1px dashed #cadfca}
+.hub-day-caveat{font-size:11px;color:#607566;line-height:1.6;margin:0!important}
+@media(max-width:1150px){.hub-plan-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.hub-plan-controls,.hub-day-cards{grid-template-columns:1fr}.hub-day-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.hub-day-heading{align-items:stretch;flex-direction:column}.hub-day-total-cost{align-items:start;min-width:0}.hub-budget-note strong{font-size:19px}}
+
+/* WIMP V4 — adult maintenance comparison rows */
+.maintenance-result-row.is-cautioned .maintenance-result-label{background:#f8f1e9}
+.maintenance-result-row.is-cautioned .maintenance-result-value{background:#fff8f1}
+.maintenance-result-row.is-cautioned .maintenance-number-line strong{font-size:clamp(16px,2vw,22px);white-space:normal}
+.maintenance-insights{border:1px solid #d9e5d5;background:#f5faf2;border-radius:11px;margin-top:15px;padding:15px}
+.maintenance-insights h5{font:900 15px Outfit,sans-serif;color:var(--green);margin:0 0 10px}
+.maintenance-insight-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.maintenance-insight-facts>div{background:white;border-radius:8px;padding:12px;border:1px solid #e2ecdf;min-width:0}
+.maintenance-insight-facts span{display:block;color:#668071;font-size:11px;margin-bottom:7px}
+.maintenance-insight-facts strong{font:800 clamp(14px,2vw,19px) Outfit,sans-serif;color:var(--green)}
+@media(max-width:520px){.maintenance-insight-facts{grid-template-columns:1fr}.maintenance-result-value .maintenance-number-line{display:flex;flex-direction:column;align-items:flex-start;gap:4px}}
